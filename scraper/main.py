@@ -217,6 +217,8 @@ async def scrape_company_jobs(request: JobSearchRequest):
     try:
         from jobspy import scrape_jobs
 
+import utils.transport
+import utils.session
         location_param = request.location.strip() if request.location else None
         country_param = (request.country or "").strip().lower()
 
